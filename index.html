@@ -1088,7 +1088,6 @@ function renderRoster() {
     html += `<div class="shift-block shift-allday" style="margin-bottom:16px">
       <div class="shift-header">
         <span>⭐ כל היום</span>
-        <span class="shift-time">00:00–24:00</span>
       </div>
       <div class="positions-grid">`;
     alldayPositions.forEach(pos => {
@@ -1101,7 +1100,7 @@ function renderRoster() {
   // Shift positions
   const shiftPositions = positions.filter(p => p.type === 'shift');
 
-  SHIFTS.forEach(shift => {
+  if (shiftPositions.length) SHIFTS.forEach(shift => {
     if (!roster.shifts[shift.id]) roster.shifts[shift.id] = {};
     html += `<div class="shift-block shift-${shift.id}" style="margin-bottom:16px">
       <div class="shift-header">
